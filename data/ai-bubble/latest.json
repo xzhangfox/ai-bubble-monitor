@@ -1,6 +1,6 @@
 {
   "asOf": "2026-11-27",
-  "generatedAt": "2026-11-27T20:00:09.917Z",
+  "generatedAt": "2026-11-28T18:58:45.783Z",
   "compositeScore": 30.8,
   "category": "Moderate",
   "categoryColor": "#C9A84C",
@@ -29,7 +29,7 @@
       "framework": "Minsky / market breadth",
       "description": "6-month return of the AI basket minus the Russell 2000. Bubbles concentrate gains in a small set of leaders while the broader market lags — a breadth-divergence warning flagged by Shiller and Grantham alike.",
       "score": 4.1,
-      "rawValue": -0.20055965300598289,
+      "rawValue": -0.20056065655041821,
       "rawFormatted": "-20.1 pts vs Russell 2000"
     },
     {
@@ -65,8 +65,8 @@
       "framework": "Dalio / Minsky",
       "description": "20-day average trading volume in the AI basket relative to its own 252-day average. A sustained surge suggests \"new buyers, who were formerly not in the market, being drawn in\" — Dalio's sixth hallmark, and the Ponzi-finance stage of Minsky's cycle.",
       "score": 98.8,
-      "rawValue": 1.6143180879377828,
-      "rawFormatted": "1.61x normal volume"
+      "rawValue": 1.6151345324643065,
+      "rawFormatted": "1.62x normal volume"
     },
     {
       "id": "forwardPurchases",
