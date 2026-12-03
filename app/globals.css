@@ -313,3 +313,11 @@ body {
 [data-theme='sky'] .border-gold\/15 {
   border-color: rgba(255, 255, 255, 0.34);
 }
+
+/* The documentation dialog in Depends: its backdrop blurs and dims the
+   page behind, like the overlays in the other Flux apps. */
+[data-theme='sky'] dialog::backdrop {
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  background-color: rgba(6, 26, 58, 0.38);
+}
