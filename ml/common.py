@@ -8,6 +8,13 @@ builds the market indicators.
 
 from __future__ import annotations
 
+import importlib.util as _billing_import
+from pathlib import Path as _BillingPath
+_billing_spec = _billing_import.spec_from_file_location('flux_billing_platform', _BillingPath(__file__).resolve().parents[1] / 'flux-billing' / 'platform.py')
+_billing_module = _billing_import.module_from_spec(_billing_spec)
+_billing_spec.loader.exec_module(_billing_module)
+
+
 import gzip
 import json
 import os
@@ -90,6 +97,8 @@ def gemini_json(prompt: str, schema: dict[str, Any], *, temperature: float = 0.0
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY is not set")
+    if GEMINI_MODEL not in _billing_module.PRICES["rates"]:
+        raise RuntimeError("Unpriced model: " + GEMINI_MODEL)
     body = json.dumps(
         {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -98,6 +107,7 @@ def gemini_json(prompt: str, schema: dict[str, Any], *, temperature: float = 0.0
     ).encode()
     last: Exception | None = None
     for attempt in range(1, 4):
+        metered = False
         try:
             req = urllib.request.Request(
                 f"{GEMINI_URL}/{GEMINI_MODEL}:generateContent",
@@ -107,9 +117,13 @@ def gemini_json(prompt: str, schema: dict[str, Any], *, temperature: float = 0.0
             )
             with urllib.request.urlopen(req, timeout=timeout) as res:
                 out = json.loads(res.read())
+            _billing_module.receipt('bubble','market-intelligence',GEMINI_MODEL,out,path='data/ai-bubble/ai-costs.jsonl')
+            metered = True
             text = "".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"])
             return json.loads(text)
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, json.JSONDecodeError) as err:
+            if not metered:
+                _billing_module.receipt('bubble','market-intelligence',GEMINI_MODEL,outcome='failed',path='data/ai-bubble/ai-costs.jsonl')
             last = err
             if isinstance(err, urllib.error.HTTPError) and err.code in (400, 401, 403):
                 break
