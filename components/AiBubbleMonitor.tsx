@@ -5,10 +5,10 @@ import dynamic from 'next/dynamic'
 import { motion } from 'framer-motion'
 import FadeIn from './FadeIn'
 import IndicatorIcon from './IndicatorIcon'
-import EcosystemTicker from './EcosystemTicker'
 import LivingBubble from './LivingBubble'
-import ShareAppButton from './ShareAppButton'
-import ThemeToggle from './ThemeToggle'
+import { useAppTheme } from './ThemeToggle'
+import { SkyLayers } from './sky/SkyBackdrop'
+import SettingsSheet from './SettingsSheet'
 import Briefing, { type BriefingData } from './Briefing'
 import ModelView, { type ModelData } from './ModelView'
 import ForwardPurchases, { type CapexData, type CommitmentsData } from './ForwardPurchases'
@@ -385,6 +385,8 @@ export default function AiBubbleMonitor({
 }) {
   const { lang, toggleLanguage } = useLanguage()
   const [showDocumentation, setShowDocumentation] = useState(false)
+  const [showSettings, setShowSettings] = useState(false)
+  const { theme, selectTheme } = useAppTheme()
   const s = STRINGS[lang]
   const [hasData] = useState(latest.compositeScore !== null)
 
@@ -402,11 +404,12 @@ export default function AiBubbleMonitor({
   const indicatorNames = useMemo(() => Object.fromEntries(latest.indicators.map((i) => [i.id, i.name])), [latest.indicators])
 
   return (
-    <main className="relative bg-bg min-h-screen">
-      <div className="max-w-5xl mx-auto px-6 pt-16 md:pt-24 pb-24">
+    <main className="bubble-app relative bg-bg min-h-screen">
+      {theme === 'sky' && <SkyLayers />}
+      <div className="bubble-content max-w-5xl mx-auto px-5 pt-7 md:px-6 md:pt-14 pb-16">
         <FadeIn>
           <div className="flex flex-wrap items-center justify-between gap-y-3 mb-6">
-            <div className="section-divider !mb-0 basis-full sm:basis-auto flex-1">
+            <div className="section-divider !mb-0 min-w-0 flex-1">
               <span className="section-label">{s.label}</span>
             </div>
             <div className="ml-auto flex items-center sm:ml-4">
@@ -418,20 +421,21 @@ export default function AiBubbleMonitor({
                 aria-haspopup="dialog"
                 aria-expanded={showDocumentation}
                 aria-controls="documentation-dialog"
-                className="mr-2 flex items-center gap-1.5 rounded-md border border-gold/30 px-2.5 py-1.5 text-xs text-gold/80 hover:bg-gold/10 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                className="mr-2 flex min-h-11 items-center gap-1.5 rounded-full border border-gold/30 px-3 text-xs text-gold/80 transition active:scale-95 hover:bg-gold/10 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15" /></svg>
                 {s.documentation}
               </button>
-              <ThemeToggle label={s.theme} />
               <button
-                onClick={toggleLanguage}
-                aria-label={s.switchLanguage}
-                className="px-3 py-1.5 text-xs font-mono tracking-widest border border-gold/30 text-gold/80 rounded-md hover:bg-gold/10 hover:border-gold/60 hover:text-gold transition-all duration-200 active:scale-95 flex-shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                type="button"
+                onClick={() => setShowSettings(true)}
+                aria-label={lang === 'zh' ? '设置' : 'Settings'}
+                aria-haspopup="dialog"
+                aria-expanded={showSettings}
+                className="settings-trigger"
               >
-                {s.langToggle}
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m9 3-1 3-3 1 1 3-2 2 2 2-1 3 3 1 1 3h6l1-3 3-1-1-3 2-2-2-2 1-3-3-1-1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
-              <ShareAppButton label={s.shareApp} copiedLabel={s.linkCopied} text={s.shareText} />
             </div>
           </div>
         </FadeIn>
@@ -545,7 +549,6 @@ export default function AiBubbleMonitor({
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <EcosystemTicker />
           <footer className="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
             <p className="text-white/25 text-xs font-mono">{s.footerNote}</p>
             {latest.generatedAt && (
@@ -562,6 +565,7 @@ export default function AiBubbleMonitor({
           </footer>
         </FadeIn>
       </div>
+      {showSettings && <SettingsSheet lang={lang} toggleLanguage={toggleLanguage} theme={theme} selectTheme={selectTheme} onClose={() => setShowSettings(false)}/>}
       {showDocumentation && <Documentation lang={lang} model={model} onClose={() => setShowDocumentation(false)} onToggleLanguage={toggleLanguage} />}
     </main>
   )

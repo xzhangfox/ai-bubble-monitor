@@ -4,8 +4,7 @@ import { useState } from 'react'
 
 // "Share this app" — every Flux app carries one (Flux UI guide §5.4): the
 // system share sheet with the app's own link, or the link copied where
-// there is none. Sits in the top bar beside the language toggle, in its
-// style.
+// there is none. Reachable as a full-width row in Settings.
 const APP_URL = 'https://ai-bubble-monitor-delta.vercel.app/'
 
 export default function ShareAppButton({ label, copiedLabel, text }: { label: string; copiedLabel: string; text: string }) {
@@ -35,7 +34,7 @@ export default function ShareAppButton({ label, copiedLabel, text }: { label: st
       onClick={share}
       aria-label={label}
       title={label}
-      className="ml-2 h-[30px] px-2.5 text-xs font-mono tracking-widest border border-gold/30 text-gold/80 rounded-md hover:bg-gold/10 hover:border-gold/60 hover:text-gold transition-all duration-200 active:scale-95 flex-shrink-0 flex items-center gap-1.5"
+      className="settings-share"
     >
       {copied ? (
         <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -49,7 +48,8 @@ export default function ShareAppButton({ label, copiedLabel, text }: { label: st
           <path d="M8.1 10.8l7.3-3.6M8.1 13.2l7.3 3.6" />
         </svg>
       )}
-      <span className="hidden sm:inline">{copied ? copiedLabel : label}</span>
+      <span><span className="block">{copied ? copiedLabel : label}</span><span className="block mt-1 text-xs text-white/50">ai-bubble-monitor-delta.vercel.app</span></span>
+      <span role="status" className="sr-only">{copied ? copiedLabel : ''}</span>
     </button>
   )
 }

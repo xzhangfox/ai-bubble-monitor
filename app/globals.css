@@ -2,6 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Flux settings: a native modal provides focus containment, Escape and
+   an inert dashboard; the glass surface matches Nutrition's sheets. */
+.bubble-app { min-height: 100dvh; }
+.model-comparison > * { min-width: 0; }
+.bubble-content { padding-top: max(1.75rem, env(safe-area-inset-top, 0px)); padding-bottom: max(4rem, env(safe-area-inset-bottom, 0px)); }
+.settings-trigger, .settings-close { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border: 1px solid var(--gold-border); border-radius: 50%; background: rgba(255,255,255,.04); color: var(--gold); cursor: pointer; transition: transform .15s, background .15s; }
+.settings-trigger:active, .settings-close:active, .settings-option:active, .settings-share:active { transform: scale(.97); }
+.flux-settings { position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%, 520px); max-width: 100%; max-height: min(92dvh, 850px); padding: 0; border: 1px solid var(--gold-border); border-radius: 28px 28px 0 0; color: white; background: rgba(14,18,25,.94); box-shadow: 0 24px 100px #0009, inset 0 1px 0 #fff1; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); overflow-y: auto; overscroll-behavior: contain; }
+.flux-settings::backdrop { background: rgba(3,6,12,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.settings-header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 24px; background: rgba(14,18,25,.95); border-bottom: 1px solid #ffffff10; }
+.settings-header h2 { margin-top: 6px; font-size: 28px; font-weight: 600; letter-spacing: -.035em; }
+.settings-close { font-size: 27px; color: #ffffffaa; }
+.settings-body { padding: 0 24px max(24px, env(safe-area-inset-bottom, 0px)); }
+.settings-body section, .settings-body details { padding: 24px 0; border-bottom: 1px solid #ffffff10; }
+.settings-body h3, .settings-body summary { font-size: 13px; font-weight: 600; color: #ffffffbd; margin-bottom: 14px; }
+.settings-body summary { cursor: pointer; min-height: 30px; }
+.settings-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.settings-option { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 14px 10px; border: 1px solid #ffffff18; border-radius: 16px; color: #ffffffad; background: #ffffff04; font-size: 13px; cursor: pointer; transition: .15s; }
+.settings-option[aria-pressed='true'] { border-color: var(--gold); background: var(--gold-glow); color: var(--gold); box-shadow: inset 0 1px 0 #ffffff18; }
+.settings-swatch { flex-basis: 100%; height: 40px; border-radius: 10px; }
+.settings-swatch-dark { background: radial-gradient(at 20% 0%,#d4b66c80,transparent 70%),linear-gradient(135deg,#263345,#0c1017); }
+.settings-swatch-sky { background: radial-gradient(ellipse at 65% 90%,white 5%,transparent 55%),linear-gradient(135deg,#7bbbe1,#c9dce9); }
+.settings-note { font-size: 12px; color: #ffffff80; line-height: 1.7; margin-top: 12px; }
+.settings-share { display: flex; gap: 14px; align-items: center; width: 100%; min-height: 70px; text-align: left; padding: 16px; border: 1px solid var(--gold-border); border-radius: 18px; color: var(--gold); background: var(--gold-glow); font-size: 14px; transition: transform .15s; }
+.settings-share svg { flex-shrink: 0; width: 22px; height: 22px; }
+.settings-share span { overflow-wrap: anywhere; }
+.settings-apps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.settings-apps a { display: flex; align-items: center; gap: 8px; border: 1px solid #ffffff12; border-radius: 14px; min-height: 64px; padding: 10px; color: #ffffffb8; font-size: 12px; }
+.settings-apps a > span:first-child { width: 28px; height: 28px; flex-shrink: 0; }
+.settings-apps a > span:nth-child(2) { flex: 1; }
+.flux-settings :is(button,a,summary):focus-visible, .settings-trigger:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+[data-theme='sky'] .flux-settings, [data-theme='sky'] .settings-header { background-color: rgba(10,34,70,.94); }
+@media(min-width:640px) { .flux-settings { inset: 0; margin: auto; height: fit-content; border-radius: 28px; } .bubble-content { padding-top: max(3.5rem, env(safe-area-inset-top, 0px)); } }
+
 :root {
   --gold: #C9A84C;
   --gold-light: #E8C15A;

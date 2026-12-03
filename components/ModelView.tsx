@@ -333,10 +333,11 @@ export default function ModelView({ model, names, lang }: { model: ModelData; na
         </FadeIn>
       )}
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+      <div className="model-comparison mt-5 grid min-w-0 gap-5 lg:grid-cols-2">
         <FadeIn delay={0.05}>
           <div className="h-full rounded-2xl border border-white/5 bg-surface-card p-5 md:p-6">
             <p className="mb-3 text-sm font-semibold text-white">{t.modelsTitle}</p>
+            <div className="max-w-full overflow-x-auto" role="region" aria-label={t.modelsTitle} tabIndex={0}>
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="text-white/40">
@@ -369,6 +370,7 @@ export default function ModelView({ model, names, lang }: { model: ModelData; na
                 })}
               </tbody>
             </table>
+            </div>
             <p className="mt-3 text-[0.7rem] leading-relaxed text-white/40">{t.modelsNote(backtest.start, backtest.end, backtest.folds)}</p>
           </div>
         </FadeIn>

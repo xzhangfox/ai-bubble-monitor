@@ -111,7 +111,7 @@ const ECOSYSTEM_APPS = [
   {
     id: 'trends',
     name: 'Flux Trends',
-    url: 'https://flux-trends.vercel.app/',
+    url: 'https://trend-board-flax.vercel.app/',
     logo: (
       <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_0_15px_rgba(191,149,63,0.4)]" fill="none">
         <EcosystemGoldDefs id="eco_trends" />
@@ -122,6 +122,15 @@ const ECOSYSTEM_APPS = [
     ),
   },
 ] as const
+
+export function EcosystemLinks() {
+  return <div className="settings-apps">{ECOSYSTEM_APPS.map(app => (
+    <a key={app.id} href={app.url} target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">{app.logo}</span><span>{app.name}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  ))}</div>
+}
 
 export default function EcosystemTicker() {
   const scrollRef = useRef<HTMLDivElement>(null)
