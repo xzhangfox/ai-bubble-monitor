@@ -69,6 +69,25 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* The shared picker also supports the Flux photo themes. Keep the page
+   transparent so those backdrops remain visible behind the cards. */
+html[data-theme='nature'], html[data-theme='attention'] {
+  background: #10232a;
+}
+:is([data-theme='nature'], [data-theme='attention']) body::before {
+  content: '';
+  position: fixed;
+  inset: -3%;
+  z-index: -10;
+  pointer-events: none;
+  background: linear-gradient(#07131b66, #07131bb3), var(--bubble-photo) center / cover;
+  filter: blur(18px);
+  transform: scale(1.05);
+}
+[data-theme='nature'] { --bubble-photo: url('/themes/zen_nature_bg.webp'); --gold: #91e0c9; --gold-border: #91e0c940; --gold-glow: #91e0c920; --surface: #112e2b88; --surface-card: #112e2b99; --surface-elevated: #112e2bcc; }
+[data-theme='attention'] { --bubble-photo: url('/themes/attention_bg.webp'); --gold: #f5b7dd; --gold-border: #f5b7dd40; --gold-glow: #f5b7dd20; --surface: #20233d88; --surface-card: #20233d99; --surface-elevated: #20233dcc; }
+:is([data-theme='nature'], [data-theme='attention']) :is(body, .bg-bg) { background-color: transparent; }
+
 /* Scrollbar */
 ::-webkit-scrollbar { width: 3px; }
 ::-webkit-scrollbar-track { background: #0A0A0A; }
