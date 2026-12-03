@@ -108,6 +108,19 @@ const ECOSYSTEM_APPS = [
       </svg>
     ),
   },
+  {
+    id: 'trends',
+    name: 'Flux Trends',
+    url: 'https://flux-trends.vercel.app/',
+    logo: (
+      <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_0_15px_rgba(191,149,63,0.4)]" fill="none">
+        <EcosystemGoldDefs id="eco_trends" />
+        <path d="M 14 74 A 40 40 0 0 1 86 74" stroke="url(#eco_trends)" strokeWidth="4" strokeLinecap="round" opacity="0.5" />
+        <polyline points="12,66 32,58 46,64 62,40 74,46" stroke="url(#eco_trends)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="82" cy="30" r="9" fill="url(#eco_trends)" />
+      </svg>
+    ),
+  },
 ] as const
 
 export default function EcosystemTicker() {
