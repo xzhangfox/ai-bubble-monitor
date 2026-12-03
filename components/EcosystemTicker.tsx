@@ -115,9 +115,9 @@ const ECOSYSTEM_APPS = [
     logo: (
       <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_0_15px_rgba(191,149,63,0.4)]" fill="none">
         <EcosystemGoldDefs id="eco_trends" />
-        <path d="M 14 74 A 40 40 0 0 1 86 74" stroke="url(#eco_trends)" strokeWidth="4" strokeLinecap="round" opacity="0.5" />
-        <polyline points="12,66 32,58 46,64 62,40 74,46" stroke="url(#eco_trends)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="82" cy="30" r="9" fill="url(#eco_trends)" />
+        <circle cx="50" cy="50" r="40" stroke="url(#eco_trends)" strokeWidth="3.5" opacity="0.45" />
+        <polyline points="24,66 39,52 51,59 70,36" stroke="url(#eco_trends)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="74" cy="31" r="7.5" fill="url(#eco_trends)" />
       </svg>
     ),
   },
