@@ -8,6 +8,7 @@ import IndicatorIcon from './IndicatorIcon'
 import EcosystemTicker from './EcosystemTicker'
 import LivingBubble from './LivingBubble'
 import ShareAppButton from './ShareAppButton'
+import ThemeToggle from './ThemeToggle'
 import Briefing, { type BriefingData } from './Briefing'
 import ModelView, { type ModelData } from './ModelView'
 import ForwardPurchases, { type CapexData, type CommitmentsData } from './ForwardPurchases'
@@ -54,6 +55,7 @@ const STRINGS = {
     label: 'MARKET RESEARCH · UPDATED DAILY',
     documentation: 'Documentation',
     switchLanguage: 'Switch language',
+    theme: 'Theme',
     title: 'AI Bubble Monitor',
     subtitle:
       'A daily, rules-based read on whether AI-linked markets are showing the classic warning signs of a speculative bubble — built from Ray Dalio’s bubble framework, Robert Shiller’s valuation work, and Hyman Minsky’s financial instability hypothesis.',
@@ -102,6 +104,7 @@ const STRINGS = {
     label: '市场研究 · 每个交易日更新',
     documentation: '说明文档',
     switchLanguage: '切换语言',
+    theme: '主题',
     title: 'AI 泡沫监测仪',
     subtitle:
       '一套每日更新、基于规则的指标体系，用来判断与 AI 相关的市场是否出现典型的投机泡沫信号 —— 构建依据为达里欧（Ray Dalio）的泡沫识别框架、席勒（Robert Shiller）的估值研究，以及明斯基（Hyman Minsky）的金融不稳定性假说。',
@@ -420,6 +423,7 @@ export default function AiBubbleMonitor({
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15" /></svg>
                 {s.documentation}
               </button>
+              <ThemeToggle label={s.theme} />
               <button
                 onClick={toggleLanguage}
                 aria-label={s.switchLanguage}
