@@ -90,9 +90,22 @@ const ECOSYSTEM_APPS = [
     logo: (
       <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_0_15px_rgba(191,149,63,0.4)]" fill="none">
         <EcosystemGoldDefs id="eco_glow" />
-        <circle cx="50" cy="50" r="38" stroke="url(#eco_glow)" strokeWidth="6" />
-        <path d="M50 20c-13.5 0-21.8 9.8-21.8 23.6 0 7.5 1.9 15 5.6 20.9 3.4 5.6 9 9.5 16.2 9.5s12.8-3.9 16.2-9.5c3.7-5.9 5.6-13.4 5.6-20.9C71.8 29.8 63.5 20 50 20z" fill="url(#eco_glow)" />
-        <path d="M74 22l2.8 7.6L84.5 32.5l-7.7 2.9L74 43l-2.8-7.6-7.7-2.9 7.7-2.9L74 22z" stroke="url(#eco_glow)" strokeWidth="3" strokeLinejoin="round" />
+        <mask id="eco_glow_m" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+          <rect width="100" height="100" fill="#fff" />
+          <path d="M76 19l2.2 6 6 2.2-6 2.2L76 35.4l-2.2-6-6-2.2 6-2.2L76 19z" stroke="#000" strokeWidth="8" strokeLinejoin="round" fill="#000" />
+          <path d="M41.72 54.51 Q36.68 62.32 31.64 54.01Z" fill="#000" />
+          <path d="M42.22 54.68 L30.30 53.50" stroke="#000" strokeWidth="3.02" strokeLinecap="round" />
+          <circle cx="38.86" cy="56.53" r="1.51" fill="#fff" />
+          <path d="M49.28 54.51 Q54.32 62.32 59.36 54.01Z" fill="#000" />
+          <path d="M48.78 54.68 L60.70 53.50" stroke="#000" strokeWidth="3.02" strokeLinecap="round" />
+          <circle cx="56.50" cy="56.53" r="1.51" fill="#fff" />
+          <path d="M42.64 63.33 L48.36 63.33 L45.50 66.78Z" fill="#000" stroke="#000" strokeWidth="1.34" strokeLinejoin="round" />
+        </mask>
+        <g mask="url(#eco_glow_m)">
+          <circle cx="50" cy="50" r="38" stroke="url(#eco_glow)" strokeWidth="6" />
+          <path d="M45.50 38.72 L52.64 37.04 L60.62 25.28 L64.82 43.76 L69.86 53.00 L64.40 55.94 L67.76 62.66 L59.36 66.02 L51.38 73.16 L45.50 77.78 L45.50 77.78 L39.62 73.16 L31.64 66.02 L23.24 62.66 L26.60 55.94 L21.14 53.00 L26.18 43.76 L30.38 25.28 L38.36 37.04 L45.50 38.72Z" fill="url(#eco_glow)" stroke="url(#eco_glow)" strokeWidth="2.0" strokeLinejoin="round" />
+        </g>
+        <path d="M76 19l2.2 6 6 2.2-6 2.2L76 35.4l-2.2-6-6-2.2 6-2.2L76 19z" stroke="url(#eco_glow)" strokeWidth="2.6" strokeLinejoin="round" fill="none" />
       </svg>
     ),
   },
