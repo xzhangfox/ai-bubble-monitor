@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-04",
-  "generatedAt": "2026-12-04T19:47:11+00:00",
+  "generatedAt": "2026-12-05T19:22:29+00:00",
   "target": {
     "horizonDays": 63,
     "drop": 0.1,
@@ -32,7 +32,7 @@
         -0.071,
         0.071
       ],
-      "today": 0.438
+      "today": 0.442
     },
     {
       "id": "logistic",
@@ -48,7 +48,7 @@
         -0.816,
         -0.01
       ],
-      "today": 0.638
+      "today": 0.613
     },
     {
       "id": "gbm",
@@ -85,7 +85,7 @@
   ],
   "headline": {
     "model": "composite",
-    "probability": 0.438,
+    "probability": 0.442,
     "baseRate": 0.331,
     "chosenBy": "highest out-of-sample Brier skill",
     "beatsBaseRate": false
@@ -123,45 +123,45 @@
   "drivers": [
     {
       "id": "trendExtension",
-      "rank": 2.3,
+      "rank": 2.1,
       "weight": -2.671,
-      "contribution": 1.403,
-      "effect": 0.336
+      "contribution": 1.407,
+      "effect": 0.334
     },
     {
       "id": "volumeSurge",
-      "rank": 98.4,
+      "rank": 98.5,
       "weight": 1.271,
-      "contribution": 0.623,
-      "effect": 0.152
+      "contribution": 0.624,
+      "effect": 0.154
     },
     {
       "id": "momentum",
-      "rank": 5.5,
+      "rank": 5.3,
       "weight": 0.731,
-      "contribution": -0.361,
-      "effect": -0.079
-    },
-    {
-      "id": "creditAppetite",
-      "rank": 16.6,
-      "weight": 0.447,
-      "contribution": -0.161,
-      "effect": -0.036
+      "contribution": -0.362,
+      "effect": -0.082
     },
     {
       "id": "complacency",
-      "rank": 30.2,
+      "rank": 24.6,
       "weight": 1.883,
-      "contribution": -0.129,
-      "effect": -0.029
+      "contribution": -0.236,
+      "effect": -0.054
+    },
+    {
+      "id": "creditAppetite",
+      "rank": 15.8,
+      "weight": 0.447,
+      "contribution": -0.165,
+      "effect": -0.038
     },
     {
       "id": "concentration",
       "rank": 2.9,
       "weight": 0.267,
-      "contribution": -0.128,
-      "effect": -0.029
+      "contribution": -0.129,
+      "effect": -0.03
     },
     {
       "id": "forwardPurchases",
@@ -183,7 +183,7 @@
       {
         "date": "2018-12-03",
         "composite": 31.4,
-        "similarity": 0.919,
+        "similarity": 0.93,
         "forwardReturn": 0.0042,
         "maxDrawdown": -0.1644,
         "fell": true
@@ -191,7 +191,7 @@
       {
         "date": "2022-05-18",
         "composite": 30.9,
-        "similarity": 0.906,
+        "similarity": 0.922,
         "forwardReturn": 0.1077,
         "maxDrawdown": -0.0723,
         "fell": false
@@ -199,26 +199,26 @@
       {
         "date": "2022-07-20",
         "composite": 27.6,
-        "similarity": 0.872,
+        "similarity": 0.875,
         "forwardReturn": -0.1808,
         "maxDrawdown": -0.2216,
         "fell": true
       },
       {
-        "date": "2018-09-06",
-        "composite": 31.8,
-        "similarity": 0.86,
-        "forwardReturn": -0.1462,
-        "maxDrawdown": -0.1908,
-        "fell": true
-      },
-      {
         "date": "2025-04-22",
         "composite": 31.4,
-        "similarity": 0.856,
+        "similarity": 0.866,
         "forwardReturn": 0.633,
         "maxDrawdown": 0.0372,
         "fell": false
+      },
+      {
+        "date": "2018-09-06",
+        "composite": 31.8,
+        "similarity": 0.862,
+        "forwardReturn": -0.1462,
+        "maxDrawdown": -0.1908,
+        "fell": true
       }
     ],
     "nearest": 50,
@@ -1797,7 +1797,7 @@
     },
     {
       "date": "2026-12-04",
-      "p": 0.438,
+      "p": 0.442,
       "fell": null
     }
   ],

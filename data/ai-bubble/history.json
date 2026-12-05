@@ -15318,15 +15318,15 @@
     },
     {
       "date": "2026-12-04",
-      "compositeScore": 32.2,
+      "compositeScore": 31.3,
       "indicatorScores": {
-        "momentum": 5.5,
-        "trendExtension": 2.3,
-        "concentration": 2.9,
-        "complacency": 30.2,
-        "creditAppetite": 16.7,
+        "momentum": 5.4,
+        "trendExtension": 2.1,
+        "concentration": 2.8,
+        "complacency": 24.6,
+        "creditAppetite": 15.8,
         "monetaryStimulus": 1.2,
-        "volumeSurge": 98.4,
+        "volumeSurge": 98.5,
         "forwardPurchases": 100
       }
     }
