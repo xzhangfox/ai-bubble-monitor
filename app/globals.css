@@ -84,8 +84,10 @@ html[data-theme='nature'], html[data-theme='attention'] {
   filter: blur(18px);
   transform: scale(1.05);
 }
+html[data-theme='attention'] { background: #0c1650; }
+[data-theme='attention'] body::before { background: linear-gradient(#0c165073, #0c1650b3), var(--bubble-photo) center / cover; filter: blur(20px); }
 [data-theme='nature'] { --bubble-photo: url('/themes/zen_nature_bg.webp'); --gold: #91e0c9; --gold-border: #91e0c940; --gold-glow: #91e0c920; --surface: #112e2b88; --surface-card: #112e2b99; --surface-elevated: #112e2bcc; }
-[data-theme='attention'] { --bubble-photo: url('/themes/attention_bg.webp'); --gold: #f5b7dd; --gold-border: #f5b7dd40; --gold-glow: #f5b7dd20; --surface: #20233d88; --surface-card: #20233d99; --surface-elevated: #20233dcc; }
+[data-theme='attention'] { --bubble-photo: url('/themes/attention_bg.webp?v=20261207'); --gold: #9be04a; --gold-border: #9be04a40; --gold-glow: #9be04a20; --surface: #14226e88; --surface-card: #14226e99; --surface-elevated: #14226ecc; }
 :is([data-theme='nature'], [data-theme='attention']) :is(body, .bg-bg) { background-color: transparent; }
 
 /* Scrollbar */
