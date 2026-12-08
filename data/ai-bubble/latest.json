@@ -1,7 +1,7 @@
 {
-  "asOf": "2026-12-04",
-  "generatedAt": "2026-12-05T19:19:03.337Z",
-  "compositeScore": 31.3,
+  "asOf": "2026-12-08",
+  "generatedAt": "2026-12-08T22:26:38.849Z",
+  "compositeScore": 30.8,
   "category": "Moderate",
   "categoryColor": "#C9A84C",
   "indicators": [
@@ -10,63 +10,63 @@
       "name": "AI Basket Momentum Extension",
       "framework": "Minsky / Dalio",
       "description": "Trailing 12-month return of an equal-weighted basket of major AI-capex-linked stocks (NVDA, MSFT, GOOGL, AMZN, META, AVGO, ORCL). Large, persistent gains reflect prices \"discounting future rapid appreciation from today's already-high levels\" — Dalio's second bubble hallmark, and the euphoric phase of Minsky's financial instability cycle.",
-      "score": 5.4,
-      "rawValue": -0.18842581085017707,
-      "rawFormatted": "-18.8% (1yr)"
+      "score": 4.6,
+      "rawValue": -0.22819216214459237,
+      "rawFormatted": "-22.8% (1yr)"
     },
     {
       "id": "trendExtension",
       "name": "Valuation Stretch vs 200-Day Trend",
       "framework": "Dalio",
       "description": "How far the AI basket trades above its own 200-day moving average, a free daily proxy for Dalio's first hallmark — \"prices high relative to traditional measures\" — in the absence of a live free earnings feed.",
-      "score": 2.1,
-      "rawValue": -0.23190984935587156,
-      "rawFormatted": "-23.2% above 200D MA"
+      "score": 0.8,
+      "rawValue": -0.2564842608232345,
+      "rawFormatted": "-25.6% above 200D MA"
     },
     {
       "id": "concentration",
       "name": "Narrow Leadership vs Small Caps",
       "framework": "Minsky / market breadth",
       "description": "6-month return of the AI basket minus the Russell 2000. Bubbles concentrate gains in a small set of leaders while the broader market lags — a breadth-divergence warning flagged by Shiller and Grantham alike.",
-      "score": 2.8,
-      "rawValue": -0.23251973006556337,
-      "rawFormatted": "-23.3 pts vs Russell 2000"
+      "score": 3,
+      "rawValue": -0.2316003339971089,
+      "rawFormatted": "-23.2 pts vs Russell 2000"
     },
     {
       "id": "complacency",
       "name": "Volatility Complacency (VIX)",
       "framework": "Dalio",
       "description": "Inverted VIX level. A historically low VIX signals the \"broad bullish sentiment\" that is Dalio's third bubble hallmark — investors pricing in little downside risk.",
-      "score": 24.6,
-      "rawValue": -21.670000076293945,
-      "rawFormatted": "VIX 21.7"
+      "score": 24,
+      "rawValue": -21.829999923706055,
+      "rawFormatted": "VIX 21.8"
     },
     {
       "id": "creditAppetite",
       "name": "Credit Risk Appetite (HY vs Treasuries)",
       "framework": "Dalio",
       "description": "Trailing 3-month return of a high-yield corporate bond ETF (HYG) minus a duration-matched Treasury ETF (IEF), a market-based proxy for credit spread direction. Junk debt outperforming Treasuries means credit spreads are tightening and risk premia are compressed — Dalio's fourth hallmark, \"purchases financed by high leverage.\"",
-      "score": 15.8,
-      "rawValue": -0.020646811737372706,
-      "rawFormatted": "-2.1 pts (HYG vs IEF, 3mo)"
+      "score": 14.1,
+      "rawValue": -0.02386440164065906,
+      "rawFormatted": "-2.4 pts (HYG vs IEF, 3mo)"
     },
     {
       "id": "monetaryStimulus",
       "name": "Monetary Backdrop (10Y Yield)",
       "framework": "Dalio",
       "description": "Inverted 10-year Treasury yield. Lower long-term rates ease the discount-rate math that justifies speculative valuations — Dalio's hallmark that \"stimulative monetary policy threatens to inflate the bubble further.\"",
-      "score": 1.2,
-      "rawValue": -5.021999835968018,
-      "rawFormatted": "10Y 5.02%"
+      "score": 1.4,
+      "rawValue": -5.004000186920166,
+      "rawFormatted": "10Y 5.00%"
     },
     {
       "id": "volumeSurge",
       "name": "Speculative Volume Surge",
       "framework": "Dalio / Minsky",
       "description": "20-day average trading volume in the AI basket relative to its own 252-day average. A sustained surge suggests \"new buyers, who were formerly not in the market, being drawn in\" — Dalio's sixth hallmark, and the Ponzi-finance stage of Minsky's cycle.",
-      "score": 98.5,
-      "rawValue": 1.6029422566702993,
-      "rawFormatted": "1.60x normal volume"
+      "score": 98.3,
+      "rawValue": 1.5757577242430973,
+      "rawFormatted": "1.58x normal volume"
     },
     {
       "id": "forwardPurchases",
