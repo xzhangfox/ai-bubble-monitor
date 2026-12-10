@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-08",
-  "generatedAt": "2026-12-08T22:26:38.849Z",
+  "generatedAt": "2026-12-10T01:32:54.988Z",
   "compositeScore": 30.8,
   "category": "Moderate",
   "categoryColor": "#C9A84C",
@@ -11,8 +11,8 @@
       "framework": "Minsky / Dalio",
       "description": "Trailing 12-month return of an equal-weighted basket of major AI-capex-linked stocks (NVDA, MSFT, GOOGL, AMZN, META, AVGO, ORCL). Large, persistent gains reflect prices \"discounting future rapid appreciation from today's already-high levels\" — Dalio's second bubble hallmark, and the euphoric phase of Minsky's financial instability cycle.",
       "score": 4.6,
-      "rawValue": -0.22819216214459237,
-      "rawFormatted": "-22.8% (1yr)"
+      "rawValue": -0.22875208025234506,
+      "rawFormatted": "-22.9% (1yr)"
     },
     {
       "id": "trendExtension",
@@ -20,8 +20,8 @@
       "framework": "Dalio",
       "description": "How far the AI basket trades above its own 200-day moving average, a free daily proxy for Dalio's first hallmark — \"prices high relative to traditional measures\" — in the absence of a live free earnings feed.",
       "score": 0.8,
-      "rawValue": -0.2564842608232345,
-      "rawFormatted": "-25.6% above 200D MA"
+      "rawValue": -0.2576149547632759,
+      "rawFormatted": "-25.8% above 200D MA"
     },
     {
       "id": "concentration",
@@ -29,8 +29,8 @@
       "framework": "Minsky / market breadth",
       "description": "6-month return of the AI basket minus the Russell 2000. Bubbles concentrate gains in a small set of leaders while the broader market lags — a breadth-divergence warning flagged by Shiller and Grantham alike.",
       "score": 3,
-      "rawValue": -0.2316003339971089,
-      "rawFormatted": "-23.2 pts vs Russell 2000"
+      "rawValue": -0.23262146875998913,
+      "rawFormatted": "-23.3 pts vs Russell 2000"
     },
     {
       "id": "complacency",
@@ -65,7 +65,7 @@
       "framework": "Dalio / Minsky",
       "description": "20-day average trading volume in the AI basket relative to its own 252-day average. A sustained surge suggests \"new buyers, who were formerly not in the market, being drawn in\" — Dalio's sixth hallmark, and the Ponzi-finance stage of Minsky's cycle.",
       "score": 98.3,
-      "rawValue": 1.5757577242430973,
+      "rawValue": 1.5766637484114974,
       "rawFormatted": "1.58x normal volume"
     },
     {
