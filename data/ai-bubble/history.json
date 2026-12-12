@@ -1,20 +1,6 @@
 {
   "series": [
     {
-      "date": "2022-08-02",
-      "compositeScore": 30.2,
-      "indicatorScores": {
-        "momentum": 2.9,
-        "trendExtension": 6.5,
-        "concentration": 10.8,
-        "complacency": 22.4,
-        "creditAppetite": 14.6,
-        "monetaryStimulus": 21.4,
-        "volumeSurge": 63.2,
-        "forwardPurchases": 100
-      }
-    },
-    {
       "date": "2022-08-03",
       "compositeScore": 31.3,
       "indicatorScores": {
@@ -15327,6 +15313,20 @@
         "creditAppetite": 7.2,
         "monetaryStimulus": 2.2,
         "volumeSurge": 98.1,
+        "forwardPurchases": 100
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "compositeScore": 29.9,
+      "indicatorScores": {
+        "momentum": 4.6,
+        "trendExtension": 1,
+        "concentration": 6.7,
+        "complacency": 19.3,
+        "creditAppetite": 7.2,
+        "monetaryStimulus": 2.6,
+        "volumeSurge": 97.7,
         "forwardPurchases": 100
       }
     }
