@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-14",
-  "generatedAt": "2026-12-16T05:06:50+00:00",
+  "asOf": "2026-12-16",
+  "generatedAt": "2026-12-16T20:21:52+00:00",
   "target": {
     "horizonDays": 63,
     "drop": 0.1,
@@ -8,85 +8,85 @@
   },
   "backtest": {
     "start": "2020-09-21",
-    "end": "2026-09-15",
-    "days": 1503,
+    "end": "2026-09-17",
+    "days": 1505,
     "folds": 24,
     "retrainEveryDays": 63,
     "gapDays": 63,
     "minTrainDays": 504,
-    "baseRate": 0.329,
+    "baseRate": 0.33,
     "episodes": 11
   },
   "models": [
     {
       "id": "composite",
       "name": "Composite score",
-      "auc": 0.483,
+      "auc": 0.484,
       "aucCi": [
-        0.319,
-        0.645
+        0.318,
+        0.646
       ],
-      "brier": 0.2326,
-      "brierSkill": 0.01,
+      "brier": 0.2328,
+      "brierSkill": 0.011,
       "brierSkillCi": [
         -0.067,
-        0.08
+        0.079
       ],
-      "today": 0.464
+      "today": 0.461
     },
     {
       "id": "logistic",
       "name": "Logistic regression",
       "auc": 0.438,
       "aucCi": [
-        0.314,
-        0.597
+        0.313,
+        0.599
       ],
       "brier": 0.3195,
-      "brierSkill": -0.359,
+      "brierSkill": -0.357,
       "brierSkillCi": [
-        -0.831,
+        -0.832,
         0.001
       ],
-      "today": 0.572
+      "today": 0.586
     },
     {
       "id": "gbm",
       "name": "Gradient-boosted trees",
       "auc": 0.434,
       "aucCi": [
-        0.308,
-        0.575
+        0.309,
+        0.572
       ],
-      "brier": 0.3681,
-      "brierSkill": -0.566,
+      "brier": 0.368,
+      "brierSkill": -0.563,
       "brierSkillCi": [
-        -1.156,
-        -0.154
+        -1.153,
+        -0.157
       ],
-      "today": 0.791
+      "today": 0.764
     },
     {
       "id": "transformer",
       "name": "Transformer (60-day sequence)",
       "auc": 0.46,
       "aucCi": [
-        0.297,
-        0.613
+        0.298,
+        0.612
       ],
       "brier": 0.2774,
-      "brierSkill": -0.18,
+      "brierSkill": -0.179,
       "brierSkillCi": [
-        -0.616,
+        -0.625,
         0.059
       ],
-      "today": 0.392
+      "today": 0.493
     }
   ],
   "headline": {
     "model": "composite",
-    "probability": 0.464,
-    "baseRate": 0.332,
+    "probability": 0.461,
+    "baseRate": 0.333,
     "chosenBy": "highest out-of-sample Brier skill",
     "beatsBaseRate": false
   },
@@ -108,9 +108,9 @@
     {
       "from": 0.35,
       "to": 0.5,
-      "days": 432,
+      "days": 434,
       "predicted": 0.394,
-      "observed": 0.347
+      "observed": 0.35
     },
     {
       "from": 0.5,
@@ -123,58 +123,58 @@
   "drivers": [
     {
       "id": "trendExtension",
-      "rank": 0.6,
-      "weight": -2.69,
-      "contribution": 1.456,
-      "effect": 0.334
+      "rank": 0.9,
+      "weight": -2.699,
+      "contribution": 1.454,
+      "effect": 0.337
     },
     {
       "id": "volumeSurge",
-      "rank": 97.6,
-      "weight": 1.237,
-      "contribution": 0.595,
-      "effect": 0.148
-    },
-    {
-      "id": "complacency",
-      "rank": 15.9,
-      "weight": 1.874,
-      "contribution": -0.403,
-      "effect": -0.095
+      "rank": 97.0,
+      "weight": 1.228,
+      "contribution": 0.583,
+      "effect": 0.145
     },
     {
       "id": "momentum",
-      "rank": 4.6,
-      "weight": 0.719,
-      "contribution": -0.363,
-      "effect": -0.086
+      "rank": 5.9,
+      "weight": 0.711,
+      "contribution": -0.349,
+      "effect": -0.081
+    },
+    {
+      "id": "complacency",
+      "rank": 19.1,
+      "weight": 1.886,
+      "contribution": -0.345,
+      "effect": -0.08
     },
     {
       "id": "creditAppetite",
-      "rank": 6.5,
-      "weight": 0.461,
+      "rank": 7.2,
+      "weight": 0.467,
       "contribution": -0.213,
       "effect": -0.051
     },
     {
       "id": "concentration",
-      "rank": 5.7,
-      "weight": 0.232,
-      "contribution": -0.106,
-      "effect": -0.026
+      "rank": 6.8,
+      "weight": 0.236,
+      "contribution": -0.105,
+      "effect": -0.025
     },
     {
       "id": "forwardPurchases",
       "rank": 100.0,
-      "weight": 0.902,
+      "weight": 0.904,
       "contribution": 0.104,
-      "effect": 0.026
+      "effect": 0.025
     },
     {
       "id": "monetaryStimulus",
-      "rank": 2.8,
-      "weight": -0.039,
-      "contribution": 0.013,
+      "rank": 2.5,
+      "weight": -0.041,
+      "contribution": 0.014,
       "effect": 0.003
     }
   ],
@@ -183,7 +183,7 @@
       {
         "date": "2018-11-16",
         "composite": 28.9,
-        "similarity": 0.968,
+        "similarity": 0.958,
         "forwardReturn": 0.0423,
         "maxDrawdown": -0.132,
         "fell": true
@@ -191,7 +191,7 @@
       {
         "date": "2022-05-18",
         "composite": 30.6,
-        "similarity": 0.936,
+        "similarity": 0.932,
         "forwardReturn": 0.1093,
         "maxDrawdown": -0.0701,
         "fell": false
@@ -199,7 +199,7 @@
       {
         "date": "2025-04-22",
         "composite": 31.5,
-        "similarity": 0.884,
+        "similarity": 0.886,
         "forwardReturn": 0.6294,
         "maxDrawdown": 0.0371,
         "fell": false
@@ -207,7 +207,7 @@
       {
         "date": "2022-07-20",
         "composite": 27.6,
-        "similarity": 0.878,
+        "similarity": 0.883,
         "forwardReturn": -0.1777,
         "maxDrawdown": -0.2188,
         "fell": true
@@ -215,7 +215,7 @@
       {
         "date": "2018-09-06",
         "composite": 31.8,
-        "similarity": 0.844,
+        "similarity": 0.848,
         "forwardReturn": -0.1431,
         "maxDrawdown": -0.1882,
         "fell": true
@@ -1732,7 +1732,7 @@
     },
     {
       "date": "2026-09-18",
-      "p": 0.364,
+      "p": 0.365,
       "fell": null
     },
     {
@@ -1742,57 +1742,62 @@
     },
     {
       "date": "2026-10-02",
-      "p": 0.35,
+      "p": 0.351,
       "fell": null
     },
     {
       "date": "2026-10-09",
-      "p": 0.366,
+      "p": 0.367,
       "fell": null
     },
     {
       "date": "2026-10-16",
-      "p": 0.44,
+      "p": 0.442,
       "fell": null
     },
     {
       "date": "2026-10-23",
-      "p": 0.456,
+      "p": 0.457,
       "fell": null
     },
     {
       "date": "2026-10-30",
-      "p": 0.465,
+      "p": 0.467,
       "fell": null
     },
     {
       "date": "2026-11-06",
-      "p": 0.473,
+      "p": 0.475,
       "fell": null
     },
     {
       "date": "2026-11-13",
-      "p": 0.432,
+      "p": 0.433,
       "fell": null
     },
     {
       "date": "2026-11-20",
-      "p": 0.473,
+      "p": 0.475,
       "fell": null
     },
     {
       "date": "2026-11-30",
-      "p": 0.451,
+      "p": 0.452,
       "fell": null
     },
     {
       "date": "2026-12-07",
-      "p": 0.459,
+      "p": 0.46,
       "fell": null
     },
     {
       "date": "2026-12-14",
-      "p": 0.464,
+      "p": 0.465,
+      "fell": null
+    },
+    {
+      "date": "2026-12-16",
+      "p": 0.461,
       "fell": null
     }
   ],
@@ -1801,38 +1806,38 @@
       "horizonDays": 126,
       "drop": 0.15,
       "start": "2020-12-18",
-      "end": "2026-06-15",
-      "baseRate": 0.301,
+      "end": "2026-06-17",
+      "baseRate": 0.302,
       "episodes": 5,
       "models": [
         {
           "id": "composite",
           "name": "Composite score",
-          "auc": 0.385,
+          "auc": 0.386,
           "aucCi": [
             0.225,
-            0.586
+            0.583
           ],
-          "brier": 0.2304,
+          "brier": 0.2308,
           "brierSkill": 0.019,
           "brierSkillCi": [
-            -0.086,
-            0.137
+            -0.085,
+            0.138
           ]
         },
         {
           "id": "logistic",
           "name": "Logistic regression",
-          "auc": 0.229,
+          "auc": 0.23,
           "aucCi": [
-            0.101,
-            0.415
+            0.102,
+            0.417
           ],
-          "brier": 0.4492,
-          "brierSkill": -0.913,
+          "brier": 0.4488,
+          "brierSkill": -0.908,
           "brierSkillCi": [
-            -2.079,
-            -0.212
+            -2.066,
+            -0.213
           ]
         }
       ]
@@ -1841,8 +1846,8 @@
       "horizonDays": 252,
       "drop": 0.2,
       "start": "2021-06-22",
-      "end": "2025-12-11",
-      "baseRate": 0.365,
+      "end": "2025-12-15",
+      "baseRate": 0.366,
       "episodes": 5,
       "models": [
         {
@@ -1851,13 +1856,13 @@
           "auc": 0.173,
           "aucCi": [
             0.051,
-            0.462
+            0.466
           ],
-          "brier": 0.285,
+          "brier": 0.2854,
           "brierSkill": -0.059,
           "brierSkillCi": [
             -0.083,
-            0.031
+            0.03
           ]
         },
         {
@@ -1866,13 +1871,13 @@
           "auc": 0.149,
           "aucCi": [
             0.026,
-            0.32
+            0.323
           ],
-          "brier": 0.5596,
-          "brierSkill": -1.08,
+          "brier": 0.5594,
+          "brierSkill": -1.075,
           "brierSkillCi": [
-            -4.295,
-            -0.27
+            -4.318,
+            -0.266
           ]
         }
       ]
