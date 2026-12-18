@@ -1,20 +1,6 @@
 {
   "series": [
     {
-      "date": "2022-08-09",
-      "compositeScore": 32.8,
-      "indicatorScores": {
-        "momentum": 2.3,
-        "trendExtension": 6.1,
-        "concentration": 9.1,
-        "complacency": 29.5,
-        "creditAppetite": 32.3,
-        "monetaryStimulus": 19.3,
-        "volumeSurge": 63.9,
-        "forwardPurchases": 100
-      }
-    },
-    {
       "date": "2022-08-10",
       "compositeScore": 36.8,
       "indicatorScores": {
@@ -15318,13 +15304,27 @@
     },
     {
       "date": "2026-12-17",
-      "compositeScore": 32.1,
+      "compositeScore": 32.7,
       "indicatorScores": {
-        "momentum": 7.7,
-        "trendExtension": 4.2,
-        "concentration": 8.9,
-        "complacency": 28.5,
-        "creditAppetite": 8.7,
+        "momentum": 8.1,
+        "trendExtension": 4.7,
+        "concentration": 9.8,
+        "complacency": 30.5,
+        "creditAppetite": 9.4,
+        "monetaryStimulus": 1.8,
+        "volumeSurge": 97.7,
+        "forwardPurchases": 100
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "compositeScore": 35.1,
+      "indicatorScores": {
+        "momentum": 10,
+        "trendExtension": 5,
+        "concentration": 13.8,
+        "complacency": 43.4,
+        "creditAppetite": 10.5,
         "monetaryStimulus": 1.8,
         "volumeSurge": 96.7,
         "forwardPurchases": 100
