@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-18",
-  "generatedAt": "2026-12-18T16:52:37+00:00",
+  "generatedAt": "2026-12-19T15:58:56+00:00",
   "target": {
     "horizonDays": 63,
     "drop": 0.1,
@@ -32,7 +32,7 @@
         -0.064,
         0.081
       ],
-      "today": 0.432
+      "today": 0.427
     },
     {
       "id": "logistic",
@@ -48,7 +48,7 @@
         -0.83,
         -0.004
       ],
-      "today": 0.684
+      "today": 0.701
     },
     {
       "id": "gbm",
@@ -64,7 +64,7 @@
         -1.156,
         -0.19
       ],
-      "today": 0.862
+      "today": 0.855
     },
     {
       "id": "transformer",
@@ -74,7 +74,7 @@
         0.28,
         0.574
       ],
-      "brier": 0.2882,
+      "brier": 0.2883,
       "brierSkill": -0.225,
       "brierSkillCi": [
         -0.701,
@@ -85,7 +85,7 @@
   ],
   "headline": {
     "model": "composite",
-    "probability": 0.432,
+    "probability": 0.427,
     "baseRate": 0.333,
     "chosenBy": "highest out-of-sample Brier skill",
     "beatsBaseRate": false
@@ -123,38 +123,38 @@
   "drivers": [
     {
       "id": "trendExtension",
-      "rank": 5.0,
+      "rank": 5.7,
       "weight": -2.701,
-      "contribution": 1.343,
-      "effect": 0.323
+      "contribution": 1.326,
+      "effect": 0.317
     },
     {
       "id": "volumeSurge",
-      "rank": 96.7,
+      "rank": 97.8,
       "weight": 1.24,
-      "contribution": 0.585,
-      "effect": 0.137
+      "contribution": 0.599,
+      "effect": 0.138
     },
     {
       "id": "momentum",
-      "rank": 9.9,
+      "rank": 10.5,
       "weight": 0.694,
-      "contribution": -0.313,
-      "effect": -0.063
+      "contribution": -0.309,
+      "effect": -0.06
     },
     {
       "id": "creditAppetite",
-      "rank": 10.5,
+      "rank": 10.1,
       "weight": 0.464,
-      "contribution": -0.196,
-      "effect": -0.041
+      "contribution": -0.198,
+      "effect": -0.04
     },
     {
       "id": "complacency",
-      "rank": 43.4,
+      "rank": 47.7,
       "weight": 1.916,
-      "contribution": 0.114,
-      "effect": 0.025
+      "contribution": 0.196,
+      "effect": 0.043
     },
     {
       "id": "forwardPurchases",
@@ -165,10 +165,10 @@
     },
     {
       "id": "concentration",
-      "rank": 13.8,
+      "rank": 14.9,
       "weight": 0.226,
-      "contribution": -0.084,
-      "effect": -0.018
+      "contribution": -0.082,
+      "effect": -0.017
     },
     {
       "id": "monetaryStimulus",
@@ -183,46 +183,46 @@
       {
         "date": "2018-12-03",
         "composite": 31.7,
-        "similarity": 0.893,
+        "similarity": 0.88,
         "forwardReturn": 0.0051,
         "maxDrawdown": -0.1646,
         "fell": true
       },
       {
-        "date": "2022-07-08",
-        "composite": 26.9,
-        "similarity": 0.864,
-        "forwardReturn": -0.1004,
-        "maxDrawdown": -0.1572,
-        "fell": true
-      },
-      {
         "date": "2025-03-27",
         "composite": 37.8,
-        "similarity": 0.86,
+        "similarity": 0.857,
         "forwardReturn": 0.374,
         "maxDrawdown": -0.1433,
         "fell": true
       },
       {
-        "date": "2022-09-07",
-        "composite": 27.4,
-        "similarity": 0.836,
-        "forwardReturn": -0.0395,
-        "maxDrawdown": -0.1583,
+        "date": "2022-07-21",
+        "composite": 28.9,
+        "similarity": 0.851,
+        "forwardReturn": -0.1905,
+        "maxDrawdown": -0.228,
         "fell": true
       },
       {
-        "date": "2018-09-06",
-        "composite": 31.8,
-        "similarity": 0.834,
-        "forwardReturn": -0.143,
-        "maxDrawdown": -0.188,
+        "date": "2022-05-18",
+        "composite": 30.6,
+        "similarity": 0.846,
+        "forwardReturn": 0.1091,
+        "maxDrawdown": -0.0702,
+        "fell": false
+      },
+      {
+        "date": "2018-09-12",
+        "composite": 33.3,
+        "similarity": 0.824,
+        "forwardReturn": -0.1477,
+        "maxDrawdown": -0.1974,
         "fell": true
       }
     ],
     "nearest": 50,
-    "nearestFell": 0.7
+    "nearestFell": 0.74
   },
   "chart": [
     {
@@ -1797,7 +1797,7 @@
     },
     {
       "date": "2026-12-18",
-      "p": 0.432,
+      "p": 0.427,
       "fell": null
     }
   ],
