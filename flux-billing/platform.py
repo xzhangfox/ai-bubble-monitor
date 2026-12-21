@@ -41,11 +41,20 @@ def price(model, metadata, at=None):
 
 def receipt(app, feature, model, response=None, *, outcome='response', path=None):
     meta = response.get('usageMetadata') if isinstance(response, dict) else None
-    nanos = price(model, meta)
+    billable = dict(meta) if isinstance(meta,dict) else meta
+    candidates = (response or {}).get('candidates') or []
+    reasons = [c.get('finishReason') for c in candidates if c.get('finishReason')]
+    blocked = (response or {}).get('promptFeedback',{}).get('blockReason') and not candidates
+    other = any(reason not in ('STOP','MAX_TOKENS','CONTINUATION','SAFETY') for reason in reasons)
+    if blocked or other:
+        billable = {'promptTokenCount':0,'candidatesTokenCount':0,'thoughtsTokenCount':0}
+    elif 'SAFETY' in reasons and billable is not None:
+        billable.update(candidatesTokenCount=0,thoughtsTokenCount=0)
+    nanos = price(model, billable)
     row = {'id': str(uuid4()), 'app': app, 'feature': feature, 'payer': 'platform',
            'model': model, 'providerResponseId': (response or {}).get('responseId'),
            'usage': meta, 'tokenNanos': nanos, 'usd': None if nanos is None else nanos/1e9,
-           'fluxTokens': None if nanos is None else nanos/1e7,
+           'fluxTokens': None if nanos is None else max(1,nanos/1e6) if nanos>0 else 0,
            'priceVersion': PRICES['version'], 'state': 'pending' if nanos is None else 'metered',
            'outcome': outcome, 'invoiceReconciliationRequired': True,
            'at': datetime.now(timezone.utc).isoformat()}
