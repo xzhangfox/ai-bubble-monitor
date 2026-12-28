@@ -145,8 +145,8 @@ function IntensityChart({ series, lang }: { series: NonNullable<CapexData['serie
             </text>
           </g>
         ))}
-        <path d={path} fill="none" stroke="#C9A84C" strokeWidth="2" strokeLinejoin="round" />
-        {h && <circle cx={x(h.date)} cy={y(h.intensity)} r="4.5" fill="#C9A84C" stroke="#0A0A0A" strokeWidth="1.5" />}
+        <path d={path} fill="none" stroke="var(--gold)" strokeWidth="2" strokeLinejoin="round" />
+        {h && <circle cx={x(h.date)} cy={y(h.intensity)} r="4.5" fill="var(--gold)" stroke="#0A0A0A" strokeWidth="1.5" />}
         {[series[0], series[n - 1]].map((p, k) => (
           <text key={p.date} x={x(p.date)} y={height - 6} textAnchor={k ? 'end' : 'start'} fill="rgba(255,255,255,0.35)" fontSize="10" fontFamily="var(--font-mono, monospace)">
             {p.date.slice(0, 7)}
@@ -154,7 +154,7 @@ function IntensityChart({ series, lang }: { series: NonNullable<CapexData['serie
         ))}
       </svg>
       {h && (
-        <div className="pointer-events-none absolute top-1 z-10 rounded-lg border border-white/10 bg-[#0E0E0E]/95 px-3 py-1.5 text-xs shadow-xl" style={{ left: Math.min(Math.max(x(h.date) - 60, 0), width - 120), width: 120 }}>
+        <div className="pointer-events-none absolute top-1 z-10 rounded-lg border border-white/10 bg-surface-elevated backdrop-blur-xl px-3 py-1.5 text-xs shadow-xl" style={{ left: Math.min(Math.max(x(h.date) - 60, 0), width - 120), width: 120 }}>
           <p className="font-mono text-white/45">{h.date}</p>
           <p className="font-mono font-semibold text-gold">{pct1(h.intensity)}</p>
         </div>
@@ -185,7 +185,7 @@ export default function ForwardPurchases({ capex, commitments, lang }: { capex: 
 
       {last && (
         <FadeIn delay={0.05}>
-          <div className="rounded-2xl border border-white/5 bg-surface-card p-5 md:p-8">
+          <div className="rounded-3xl border border-white/5 bg-surface-card p-5 md:p-8">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-4">
               <p className="font-mono text-5xl font-bold text-gold">{pct1(last.intensity)}</p>
               <div>
@@ -213,7 +213,7 @@ export default function ForwardPurchases({ capex, commitments, lang }: { capex: 
 
       {s && s.companies?.length > 0 && (
         <FadeIn delay={0.05}>
-          <div className="mt-5 rounded-2xl border border-white/5 bg-surface-card p-5 md:p-8">
+          <div className="mt-5 rounded-3xl border border-white/5 bg-surface-card p-5 md:p-8">
             <p className="text-sm font-semibold text-white">{t.committedTitle}</p>
             <p className="mt-1 text-[0.7rem] leading-relaxed text-white/40">{t.committedIntro}</p>
             <p className="mt-4 text-lg font-semibold text-gold">{t.total(money(s.totalBn))}</p>

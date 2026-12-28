@@ -205,12 +205,12 @@ function ProbabilityChart({ points, baseRate, lang }: { points: NonNullable<Mode
           </g>
         )}
         <line x1={padL} x2={width - padR} y1={y(baseRate)} y2={y(baseRate)} stroke="rgba(255,255,255,0.45)" strokeDasharray="4 4" />
-        <path d={line} fill="none" stroke="#C9A84C" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-        <circle cx={x(n - 1)} cy={y(points[n - 1].p)} r="3.5" fill="#C9A84C" />
+        <path d={line} fill="none" stroke="var(--gold)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        <circle cx={x(n - 1)} cy={y(points[n - 1].p)} r="3.5" fill="var(--gold)" />
         {h && hover !== null && (
           <g>
             <line x1={x(hover)} x2={x(hover)} y1={padT} y2={height - padB} stroke="rgba(255,255,255,0.25)" strokeDasharray="3 3" />
-            <circle cx={x(hover)} cy={y(h.p)} r="4.5" fill="#C9A84C" stroke="#0A0A0A" strokeWidth="1.5" />
+            <circle cx={x(hover)} cy={y(h.p)} r="4.5" fill="var(--gold)" stroke="#0A0A0A" strokeWidth="1.5" />
           </g>
         )}
         {tickIdx.map((i, k) => (
@@ -221,7 +221,7 @@ function ProbabilityChart({ points, baseRate, lang }: { points: NonNullable<Mode
       </svg>
       {h && hover !== null && (
         <div
-          className="pointer-events-none absolute top-1 z-10 rounded-lg border border-white/10 bg-[#0E0E0E]/95 px-3 py-2 text-xs shadow-xl"
+          className="pointer-events-none absolute top-1 z-10 rounded-lg border border-white/10 bg-surface-elevated backdrop-blur-xl px-3 py-2 text-xs shadow-xl"
           style={{ left: Math.min(Math.max(x(hover) - 90, 0), width - 180), width: 180 }}
         >
           <p className="font-mono text-white/45">{h.date}</p>
@@ -284,7 +284,7 @@ export default function ModelView({ model, names, lang }: { model: ModelData; na
       </FadeIn>
 
       <FadeIn delay={0.05}>
-        <div className="rounded-2xl border border-white/5 bg-surface-card p-5 md:p-8">
+        <div className="rounded-3xl border border-white/5 bg-surface-card p-5 md:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             {headline.beatsBaseRate ? (
               <div>
@@ -325,7 +325,7 @@ export default function ModelView({ model, names, lang }: { model: ModelData; na
 
       {chart && chart.length > 1 && (
         <FadeIn delay={0.05}>
-          <div className="mt-5 rounded-2xl border border-white/5 bg-surface-card p-5 md:p-6">
+          <div className="mt-5 rounded-3xl border border-white/5 bg-surface-card p-5 md:p-6">
             <p className="mb-3 text-sm font-semibold text-white">{t.chartTitle}</p>
             <Legend lang={lang} />
             <ProbabilityChart points={chart} baseRate={headline.baseRate} lang={lang} />
@@ -335,16 +335,16 @@ export default function ModelView({ model, names, lang }: { model: ModelData; na
 
       <div className="model-comparison mt-5 grid min-w-0 gap-5 lg:grid-cols-2">
         <FadeIn delay={0.05}>
-          <div className="h-full rounded-2xl border border-white/5 bg-surface-card p-5 md:p-6">
+          <div className="h-full rounded-3xl border border-white/5 bg-surface-card p-5 md:p-6">
             <p className="mb-3 text-sm font-semibold text-white">{t.modelsTitle}</p>
             <div className="max-w-full overflow-x-auto" role="region" aria-label={t.modelsTitle} tabIndex={0}>
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="text-white/40">
                   <th className="pb-2 font-medium">{t.colModel}</th>
-                  <th className="pb-2 text-right font-medium">{t.colAuc}</th>
-                  <th className="pb-2 pl-2 text-right font-medium">{t.colSkill}</th>
-                  <th className="pb-2 pl-3 text-right font-medium">{t.colToday}</th>
+                  <th className="whitespace-nowrap pb-2 text-right font-medium">{t.colAuc}</th>
+                  <th className="whitespace-nowrap pb-2 pl-2 text-right font-medium">{t.colSkill}</th>
+                  <th className="whitespace-nowrap pb-2 pl-3 text-right font-medium">{t.colToday}</th>
                 </tr>
               </thead>
               <tbody>
@@ -358,11 +358,11 @@ export default function ModelView({ model, names, lang }: { model: ModelData; na
                       </td>
                       <td className="py-2.5 text-right font-mono">
                         <span className="text-white/85">{m.auc.toFixed(2)}</span>
-                        <span className="block text-[0.65rem] text-white/35">{ci(m.aucCi, (v) => v.toFixed(2))}</span>
+                        <span className="block whitespace-nowrap text-[0.65rem] text-white/35">{ci(m.aucCi, (v) => v.toFixed(2))}</span>
                       </td>
                       <td className="py-2.5 pl-2 text-right font-mono">
                         <span className="text-white/85">{num(m.brierSkill)}</span>
-                        <span className="block text-[0.65rem] text-white/35">{ci(m.brierSkillCi, (v) => num(v))}</span>
+                        <span className="block whitespace-nowrap text-[0.65rem] text-white/35">{ci(m.brierSkillCi, (v) => num(v))}</span>
                       </td>
                       <td className="py-2.5 pl-3 text-right font-mono text-white/85">{pct(m.today)}</td>
                     </tr>
@@ -377,7 +377,7 @@ export default function ModelView({ model, names, lang }: { model: ModelData; na
 
         {drivers && drivers.length > 0 && (
           <FadeIn delay={0.08}>
-            <div className="h-full rounded-2xl border border-white/5 bg-surface-card p-5 md:p-6">
+            <div className="h-full rounded-3xl border border-white/5 bg-surface-card p-5 md:p-6">
               <p className="mb-1 text-sm font-semibold text-white">{t.driversTitle}</p>
               <p className="mb-4 text-[0.7rem] leading-relaxed text-white/40">{t.driversNote}</p>
               <ul className="space-y-3">
@@ -420,7 +420,7 @@ export default function ModelView({ model, names, lang }: { model: ModelData; na
 
       {(model.longerHorizons?.length ?? 0) > 0 && (
         <FadeIn delay={0.05}>
-          <div className="mt-5 rounded-2xl border border-white/5 bg-surface-card p-5 md:p-6">
+          <div className="mt-5 rounded-3xl border border-white/5 bg-surface-card p-5 md:p-6">
             <p className="mb-3 text-sm font-semibold text-white">{t.horizonsTitle}</p>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
@@ -460,7 +460,7 @@ export default function ModelView({ model, names, lang }: { model: ModelData; na
 
       {analogs && analogs.days.length > 0 && (
         <FadeIn delay={0.05}>
-          <div className="mt-5 rounded-2xl border border-white/5 bg-surface-card p-5 md:p-6">
+          <div className="mt-5 rounded-3xl border border-white/5 bg-surface-card p-5 md:p-6">
             <p className="mb-1 text-sm font-semibold text-white">{t.analogsTitle}</p>
             <p className="mb-4 text-[0.7rem] leading-relaxed text-white/40">{t.analogsNote}</p>
             <ul className="divide-y divide-white/5">

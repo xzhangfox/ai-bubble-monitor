@@ -24,7 +24,7 @@ export default function Briefing({ briefing, asOf, lang }: { briefing: BriefingD
   const t = T[lang]
   return (
     <FadeIn delay={0.12}>
-      <div className="mt-5 rounded-2xl border border-gold/15 bg-surface-card p-5 md:p-6">
+      <div className="mt-5 rounded-3xl border border-gold/15 bg-surface-card p-5 md:p-6">
         <p className="section-label mb-3">{t.label}</p>
         <p className="text-sm leading-relaxed text-white/80 md:text-base">{text}</p>
         <p className="mt-3 text-[0.7rem] text-white/35">{t.note}</p>
