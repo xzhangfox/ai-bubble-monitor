@@ -8,7 +8,10 @@ const STORAGE_KEY = 'ai-bubble-monitor-language'
 function preference(): Lang | null {
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
-    return saved === 'en' || saved === 'zh' ? saved : null
+    if (saved === 'en' || saved === 'zh') return saved
+    // A language chosen in any Flux app's Settings (shared by the family).
+    const shared = JSON.parse(localStorage.getItem('flux_ambient_v2') || 'null')?.language
+    return shared === 'en' || shared === 'zh' ? shared : null
   } catch {
     return null
   }

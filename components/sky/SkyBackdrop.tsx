@@ -39,6 +39,8 @@ function SkyLayers() {
     let painted = '';
     const s = createSky(sky.current, {
       drops: drops.current,
+      // Settings and the documentation are native dialogs over the page.
+      pauseWhen: 'dialog[open]',
       onEnv(e) {
         const milk = e.milk.map((v) => Math.round(v * 255)).join(',');
         const next = e.weather + '|' + e.phase + '|' + milk + '|' + Math.round(e.fog * 20) + '|' + Math.round(e.night * 20);

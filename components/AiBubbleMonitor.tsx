@@ -14,6 +14,7 @@ import ModelView, { type ModelData } from './ModelView'
 import ForwardPurchases, { type CapexData, type CommitmentsData } from './ForwardPurchases'
 import { getScoreColor } from '@/lib/scoreColor'
 import { useLanguage } from './useLanguage'
+import { INDICATOR_NAMES_ZH, frameworkZh, rawFixed, rawZh } from '@/lib/indicatorText'
 
 const loadDocumentation = () => import('./Documentation')
 const Documentation = dynamic(loadDocumentation, { ssr: false })
@@ -101,7 +102,7 @@ const STRINGS = {
     } as Record<string, string>,
   },
   zh: {
-    label: '市场研究 · 每个交易日更新',
+    label: '市场研究 · 交易日更新',
     documentation: '说明文档',
     switchLanguage: '切换语言',
     theme: '主题',
@@ -205,7 +206,7 @@ function IndicatorCard({ indicator, index, lang }: { indicator: Indicator; index
           always driven by the (denser) front face. */}
       <div
         id={`ind-${indicator.id}`}
-        className="relative h-full cursor-pointer rounded-2xl scroll-mt-28"
+        className="relative h-full cursor-pointer rounded-3xl scroll-mt-28 transition-transform active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         style={{ perspective: 1200 }}
         onClick={() => setFlipped((f) => !f)}
         onKeyDown={(e) => {
@@ -225,7 +226,7 @@ function IndicatorCard({ indicator, index, lang }: { indicator: Indicator; index
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <div
-            className="rounded-2xl bg-surface-card border border-white/5 p-5 flex flex-col h-full gold-glow-hover"
+            className="rounded-3xl bg-surface-card border border-white/5 p-5 flex flex-col h-full gold-glow-hover"
             style={{ backfaceVisibility: 'hidden' }}
           >
             {header}
@@ -234,8 +235,8 @@ function IndicatorCard({ indicator, index, lang }: { indicator: Indicator; index
               <span className="text-2xl font-bold font-mono" style={{ color }}>
                 {indicator.score === null ? '—' : indicator.score.toFixed(0)}
               </span>
-              <span className="text-white/30 text-xs font-mono">{s.scoreOutOf}</span>
-              <span className="ml-auto text-white/50 text-xs font-mono">{indicator.rawFormatted}</span>
+              <span className="whitespace-nowrap text-white/30 text-xs font-mono">{s.scoreOutOf}</span>
+              <span className="ml-auto min-w-0 text-right text-white/50 text-xs font-mono">{indicator.rawFormatted}</span>
             </div>
 
             <div className="h-1.5 rounded-full bg-white/5 overflow-hidden mb-3">
@@ -249,7 +250,7 @@ function IndicatorCard({ indicator, index, lang }: { indicator: Indicator; index
           </div>
 
           <div
-            className="absolute inset-0 rounded-2xl bg-surface-card border border-white/5 p-5 flex flex-col h-full"
+            className="absolute inset-0 rounded-3xl bg-surface-card border border-white/5 p-5 flex flex-col h-full"
             style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
           >
             {header}
@@ -354,7 +355,7 @@ function TrendChart({ series, lang }: { series: HistoryPoint[]; lang: 'en' | 'zh
       {active && (
         <div className="pointer-events-none -mt-2 flex justify-center">
           <div
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0E0E0E] border text-xs font-mono"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-elevated backdrop-blur-xl border text-xs font-mono"
             style={{ borderColor: `${activeColor}55` }}
           >
             <span className="text-white/40">{active.date}</span>
@@ -398,10 +399,19 @@ export default function AiBubbleMonitor({
     if (!el) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
-    if (!reduce) el.animate([{ boxShadow: '0 0 0 0 rgba(201,168,76,0.7)' }, { boxShadow: '0 0 0 16px rgba(201,168,76,0)' }], { duration: 1000, delay: 350 })
+    if (!reduce) el.animate([{ boxShadow: '0 0 0 0 rgba(var(--gold-rgb),0.7)' }, { boxShadow: '0 0 0 16px rgba(var(--gold-rgb),0)' }], { duration: 1000, delay: 350 })
   }
 
-  const indicatorNames = useMemo(() => Object.fromEntries(latest.indicators.map((i) => [i.id, i.name])), [latest.indicators])
+  // The data file is written in English; in Chinese the names, framework
+  // tags and readings are swapped for their translations everywhere they show.
+  const indicators = useMemo(
+    () =>
+      lang === 'zh'
+        ? latest.indicators.map((i) => ({ ...i, name: INDICATOR_NAMES_ZH[i.id] ?? i.name, framework: frameworkZh(i.framework), rawFormatted: rawZh(i.rawFormatted) }))
+        : latest.indicators.map((i) => ({ ...i, rawFormatted: rawFixed(i.rawFormatted) })),
+    [lang, latest.indicators],
+  )
+  const indicatorNames = useMemo(() => Object.fromEntries(indicators.map((i) => [i.id, i.name])), [indicators])
 
   return (
     <main className="bubble-app relative bg-bg min-h-screen">
@@ -454,17 +464,17 @@ export default function AiBubbleMonitor({
 
         {!hasData ? (
           <FadeIn delay={0.1}>
-            <div className="mt-10 rounded-2xl bg-surface-card border border-gold/15 p-8 text-center">
+            <div className="mt-10 rounded-3xl bg-surface-card border border-gold/15 p-8 text-center">
               <p className="text-gold text-sm font-mono uppercase tracking-widest mb-2">{s.pendingTitle}</p>
               <p className="text-white/40 text-sm leading-relaxed max-w-lg mx-auto mb-8">{s.pendingBody}</p>
             </div>
-            <div className="mt-6 rounded-2xl bg-surface-card border border-white/5 p-8 animate-pulse">
+            <div className="mt-6 rounded-3xl bg-surface-card border border-white/5 p-8 animate-pulse">
               <div className="h-3 w-40 bg-white/10 rounded mx-auto mb-6" />
               <div className="w-full max-w-[280px] mx-auto aspect-square bg-white/5 rounded-full" />
             </div>
             <div className="mt-8 grid sm:grid-cols-2 gap-5 animate-pulse">
               {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="rounded-2xl bg-surface-card border border-white/5 p-5 h-[140px] space-y-3">
+                <div key={i} className="rounded-3xl bg-surface-card border border-white/5 p-5 h-[140px] space-y-3">
                   <div className="h-4 w-2/3 bg-white/10 rounded" />
                   <div className="h-6 w-1/3 bg-white/10 rounded" />
                   <div className="h-1.5 w-full bg-white/5 rounded-full" />
@@ -472,18 +482,18 @@ export default function AiBubbleMonitor({
                 </div>
               ))}
             </div>
-            <div className="mt-8 rounded-2xl bg-surface-card border border-white/5 p-6 animate-pulse">
+            <div className="mt-8 rounded-3xl bg-surface-card border border-white/5 p-6 animate-pulse">
               <div className="h-[220px] w-full bg-white/5 rounded-lg" />
             </div>
           </FadeIn>
         ) : (
           <>
             <FadeIn delay={0.1}>
-              <div className="mt-10 rounded-2xl bg-surface-card border border-white/5 p-8">
+              <div className="mt-10 rounded-3xl bg-surface-card border border-white/5 p-8">
                 <p className="section-label mb-6 text-center">{s.compositeLabel}</p>
                 <LivingBubble
                   score={latest.compositeScore ?? 0}
-                  indicators={latest.indicators}
+                  indicators={indicators}
                   history={sortedHistory}
                   categories={s.categories}
                   liveLabel={s.liveNow}
@@ -503,7 +513,7 @@ export default function AiBubbleMonitor({
               </div>
             </FadeIn>
             <div className="grid sm:grid-cols-2 gap-5">
-              {latest.indicators.map((ind, i) => (
+              {indicators.map((ind, i) => (
                 <IndicatorCard key={ind.id} indicator={ind} index={i} lang={lang} />
               ))}
             </div>
@@ -512,7 +522,7 @@ export default function AiBubbleMonitor({
               <div className="mt-14 mb-4">
                 <p className="section-label mb-4">{s.trendLabel}</p>
               </div>
-              <div className="rounded-2xl bg-surface-card border border-white/5 p-6">
+              <div className="rounded-3xl bg-surface-card border border-white/5 p-6">
                 <TrendChart series={sortedHistory} lang={lang} />
               </div>
             </FadeIn>
@@ -527,7 +537,7 @@ export default function AiBubbleMonitor({
             <div className="section-divider">
               <span className="section-label">{s.methodologyLabel}</span>
             </div>
-            <div className="glass-card rounded-2xl p-6 md:p-8">
+            <div className="glass-card rounded-3xl p-6 md:p-8">
               <p className="text-white/45 text-sm leading-relaxed mb-4">{s.methodologyIntro}</p>
               <p className="text-white/45 text-sm leading-relaxed mb-4">{s.methodologyHow}</p>
               <p className="text-white/45 text-sm leading-relaxed mb-4">{s.methodologyModel}</p>

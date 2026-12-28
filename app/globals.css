@@ -2,53 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Flux settings: a native modal provides focus containment, Escape and
-   an inert dashboard; the glass surface matches Nutrition's sheets. */
+/* Page frame. The header's settings button is a round glass porthole,
+   as in Nutrition (the shared Settings sheet itself is flux-ui/settings.css). */
 .bubble-app { min-height: 100dvh; }
 .model-comparison > * { min-width: 0; }
 .bubble-content { padding-top: max(1.75rem, env(safe-area-inset-top, 0px)); padding-bottom: max(4rem, env(safe-area-inset-bottom, 0px)); }
-.settings-trigger, .settings-close { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border: 1px solid var(--gold-border); border-radius: 50%; background: rgba(255,255,255,.04); color: var(--gold); cursor: pointer; transition: transform .15s, background .15s; }
-.settings-trigger:active, .settings-close:active, .settings-option:active, .settings-share:active { transform: scale(.97); }
-.flux-settings { position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%, 520px); max-width: 100%; max-height: min(92dvh, 850px); padding: 0; border: 1px solid var(--gold-border); border-radius: 28px 28px 0 0; color: white; background: rgba(14,18,25,.94); box-shadow: 0 24px 100px #0009, inset 0 1px 0 #fff1; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); overflow-y: auto; overscroll-behavior: contain; }
-.flux-settings::backdrop { background: rgba(3,6,12,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.settings-header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 24px; background: rgba(14,18,25,.95); border-bottom: 1px solid #ffffff10; }
-.settings-header h2 { margin-top: 6px; font-size: 28px; font-weight: 600; letter-spacing: -.035em; }
-.settings-close { font-size: 27px; color: #ffffffaa; }
-.settings-body { padding: 0 24px max(24px, env(safe-area-inset-bottom, 0px)); }
-.settings-body section, .settings-body details { padding: 24px 0; border-bottom: 1px solid #ffffff10; }
-.settings-body h3, .settings-body summary { font-size: 13px; font-weight: 600; color: #ffffffbd; margin-bottom: 14px; }
-.settings-body summary { cursor: pointer; min-height: 30px; }
-.settings-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
-.settings-option { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 14px 10px; border: 1px solid #ffffff18; border-radius: 16px; color: #ffffffad; background: #ffffff04; font-size: 13px; cursor: pointer; transition: .15s; }
-.settings-option[aria-pressed='true'] { border-color: var(--gold); background: var(--gold-glow); color: var(--gold); box-shadow: inset 0 1px 0 #ffffff18; }
-.settings-swatch { flex-basis: 100%; height: 40px; border-radius: 10px; }
-.settings-swatch-dark { background: radial-gradient(at 20% 0%,#d4b66c80,transparent 70%),linear-gradient(135deg,#263345,#0c1017); }
-.settings-swatch-sky { background: radial-gradient(ellipse at 65% 90%,white 5%,transparent 55%),linear-gradient(135deg,#7bbbe1,#c9dce9); }
-.settings-note { font-size: 12px; color: #ffffff80; line-height: 1.7; margin-top: 12px; }
-.settings-share { display: flex; gap: 14px; align-items: center; width: 100%; min-height: 70px; text-align: left; padding: 16px; border: 1px solid var(--gold-border); border-radius: 18px; color: var(--gold); background: var(--gold-glow); font-size: 14px; transition: transform .15s; }
-.settings-share svg { flex-shrink: 0; width: 22px; height: 22px; }
-.settings-share span { overflow-wrap: anywhere; }
-.settings-apps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-.settings-apps a { display: flex; align-items: center; gap: 8px; border: 1px solid #ffffff12; border-radius: 14px; min-height: 64px; padding: 10px; color: #ffffffb8; font-size: 12px; }
-.settings-apps a > span:first-child { width: 28px; height: 28px; flex-shrink: 0; }
-.settings-apps a > span:nth-child(2) { flex: 1; }
-.flux-settings :is(button,a,summary):focus-visible, .settings-trigger:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-[data-theme='sky'] .flux-settings, [data-theme='sky'] .settings-header { background-color: rgba(10,34,70,.94); }
-@media(min-width:640px) { .flux-settings { inset: 0; margin: auto; height: fit-content; border-radius: 28px; } .bubble-content { padding-top: max(3.5rem, env(safe-area-inset-top, 0px)); } }
+.settings-trigger { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border: 1px solid var(--gold-border); border-radius: 50%; background: var(--surface); color: var(--gold); cursor: pointer; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: transform .15s, background .15s; }
+.settings-trigger:active { transform: scale(.92); }
+.settings-trigger:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media(min-width:640px) { .bubble-content { padding-top: max(3.5rem, env(safe-area-inset-top, 0px)); } }
 
+/* Themes — the same four as Flux Nutrition (index.css there), with the
+   same accents and glass: Depends (default), Dark Luxury, Zen Nature,
+   Attention. --gold is this app's name for the theme accent (Nutrition's
+   --primary); Tailwind's gold-* and surface-* classes read these. */
 :root {
-  --gold: #C9A84C;
-  --gold-light: #E8C15A;
-  --gold-lighter: #F0D080;
-  --gold-glow: rgba(201, 168, 76, 0.15);
-  --gold-border: rgba(201, 168, 76, 0.25);
-  --bg: #0A0A0A;
-  --surface: #141414;
-  --surface-card: #1A1A1A;
-  --surface-elevated: #222222;
-  --text-primary: #FFFFFF;
-  --text-secondary: rgba(255, 255, 255, 0.6);
+  --gold: #cba35c;
+  --gold-rgb: 203, 163, 92;
+  --gold-light: #dcbb7c;
+  --gold-lighter: #f4e7c1;
+  --gold-glow: rgba(203, 163, 92, 0.15);
+  --gold-border: rgba(203, 163, 92, 0.25);
+  --bg: #0b0e14;
+  --surface: rgba(12, 15, 22, 0.6);
+  --surface-card: rgba(12, 15, 22, 0.6);
+  --surface-elevated: rgba(12, 15, 22, 0.88);
+  --text-primary: #f5f0e3;
+  --text-secondary: #b3a78e;
   --text-muted: rgba(255, 255, 255, 0.3);
+  --title-gradient: linear-gradient(135deg, #b08a48 0%, #f4e7c1 50%, #dcbb7c 100%);
+  --bubble-photo: url('/themes/dark_luxury_bg.webp');
+  --bubble-veil: radial-gradient(circle at top left, rgba(203, 163, 92, 0.15) 0%, rgba(0, 0, 0, 0.65) 75%);
+}
+[data-theme='nature'] {
+  --gold: #59c0ab;
+  --gold-rgb: 89, 192, 171;
+  --gold-light: #8fd9c6;
+  --gold-lighter: #d6f9aa;
+  --gold-glow: rgba(89, 192, 171, 0.15);
+  --gold-border: rgba(214, 249, 170, 0.22);
+  --bg: #10232a;
+  --surface: rgba(18, 28, 25, 0.55);
+  --surface-card: rgba(18, 28, 25, 0.55);
+  --surface-elevated: rgba(18, 28, 25, 0.88);
+  --text-primary: #eef8f2;
+  --text-secondary: #92aaa5;
+  --title-gradient: linear-gradient(135deg, #59c0ab 0%, #d6f9aa 50%, #ccda5d 100%);
+  --bubble-photo: url('/themes/zen_nature_bg.webp');
+  --bubble-veil: radial-gradient(circle at top right, rgba(89, 192, 171, 0.18) 0%, rgba(0, 0, 0, 0.65) 75%);
+}
+[data-theme='attention'] {
+  --gold: #9be04a;
+  --gold-rgb: 155, 224, 74;
+  --gold-light: #b8ee78;
+  --gold-lighter: #e6f6ff;
+  --gold-glow: rgba(155, 224, 74, 0.15);
+  --gold-border: rgba(92, 242, 227, 0.28);
+  --bg: #0c1650;
+  --surface: rgba(20, 34, 110, 0.5);
+  --surface-card: rgba(20, 34, 110, 0.5);
+  --surface-elevated: rgba(20, 34, 110, 0.9);
+  --text-primary: #f2f7ff;
+  --text-secondary: #b6caf4;
+  --title-gradient: linear-gradient(135deg, #5cf2e3 0%, #9be04a 50%, #e6f6ff 100%);
+  --bubble-photo: url('/themes/attention_bg.webp?v=20261207');
+  --bubble-veil: radial-gradient(circle at top, rgba(92, 242, 227, 0.22) 0%, rgba(155, 224, 74, 0.1) 45%, rgba(10, 18, 70, 0.7) 95%), linear-gradient(rgba(12, 22, 84, 0.45), rgba(12, 22, 84, 0.45));
 }
 
 * {
@@ -59,72 +77,77 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--bg);
 }
 
 body {
-  background: #0A0A0A;
-  color: white;
+  background: transparent;
+  color: var(--text-primary);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+.bg-bg { background-color: transparent; }
 
-/* The shared picker also supports the Flux photo themes. Keep the page
-   transparent so those backdrops remain visible behind the cards. */
-html[data-theme='nature'], html[data-theme='attention'] {
-  background: #10232a;
-}
-:is([data-theme='nature'], [data-theme='attention']) body::before {
+/* The photo themes' backdrop (Nutrition's .global-bg): the theme photo
+   under a tint in its own accent, blurred, scaled 5% so no edge shows. */
+html:not([data-theme='sky']) body::before {
   content: '';
   position: fixed;
   inset: -3%;
   z-index: -10;
   pointer-events: none;
-  background: linear-gradient(#07131b66, #07131bb3), var(--bubble-photo) center / cover;
-  filter: blur(18px);
+  background: var(--bubble-veil), var(--bubble-photo) center / cover;
+  filter: blur(16px);
   transform: scale(1.05);
+  transition: background 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
-html[data-theme='attention'] { background: #0c1650; }
-[data-theme='attention'] body::before { background: linear-gradient(#0c165073, #0c1650b3), var(--bubble-photo) center / cover; filter: blur(20px); }
-[data-theme='nature'] { --bubble-photo: url('/themes/zen_nature_bg.webp'); --gold: #91e0c9; --gold-border: #91e0c940; --gold-glow: #91e0c920; --surface: #112e2b88; --surface-card: #112e2b99; --surface-elevated: #112e2bcc; }
-[data-theme='attention'] { --bubble-photo: url('/themes/attention_bg.webp?v=20261207'); --gold: #9be04a; --gold-border: #9be04a40; --gold-glow: #9be04a20; --surface: #14226e88; --surface-card: #14226e99; --surface-elevated: #14226ecc; }
-:is([data-theme='nature'], [data-theme='attention']) :is(body, .bg-bg) { background-color: transparent; }
+[data-theme='attention'] body::before { filter: blur(20px); }
+
+/* Cards: Nutrition's premium glass — translucent with a faint rim. The
+   backdrop is already a blurred photo, so the cards don't blur it again:
+   a dozen backdrop-filters (some on flipping 3D faces) cost scrolling
+   frames on phones and look the same here. */
+.bg-surface-card,
+.bg-surface {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+}
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 3px; }
-::-webkit-scrollbar-track { background: #0A0A0A; }
-::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: #E8C15A; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-light); }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* Utilities */
 .gold-gradient {
-  background: linear-gradient(135deg, #C9A84C 0%, #F0D080 50%, #C9A84C 100%);
+  background: var(--title-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .glass-card {
-  background: rgba(26, 26, 26, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(201, 168, 76, 0.15);
+  background: var(--surface-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
 }
 
 .gold-glow-hover {
   transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .gold-glow-hover:hover {
-  box-shadow: 0 0 30px rgba(201, 168, 76, 0.12), 0 0 60px rgba(201, 168, 76, 0.04);
-  border-color: rgba(201, 168, 76, 0.4);
+  box-shadow: 0 0 30px rgba(var(--gold-rgb), 0.12), 0 0 60px rgba(var(--gold-rgb), 0.04);
+  border-color: rgba(var(--gold-rgb), 0.4);
 }
 
+/* Nutrition's micro eyebrow: small, bold, widely tracked, in the accent. */
 .section-label {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold);
@@ -171,7 +194,7 @@ html[data-theme='attention'] { background: #0c1650; }
   --surface-border: rgba(255, 255, 255, 0.2);
   --surface-border-strong: rgba(255, 255, 255, 0.32);
   --text-main: #f7fbff;
-  --text-secondary: #c3d8ee;
+  --text-secondary: #dcebf9;
   --text-inverse: #06214e;
   --app-bg-image: linear-gradient(#1b6cc0, #4b98d6 55%, #a7d2ef);
   --app-bg-blur: none;
@@ -190,7 +213,7 @@ html[data-theme='attention'] { background: #0c1650; }
 
 /* Light text over a moving sky: a soft navy halo keeps it legible. */
 [data-theme='sky'] body {
-  text-shadow: 0 1px 2px rgba(6, 26, 58, 0.4);
+  text-shadow: 0 1px 2px rgba(6, 26, 58, 0.45), 0 0 8px rgba(6, 26, 58, 0.28);
 }
 /* …except gradient-filled text, where the halo would show through. */
 [data-theme='sky'] .bg-clip-text,
@@ -221,7 +244,7 @@ html[data-theme='attention'] { background: #0c1650; }
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     linear-gradient(170deg, rgba(var(--frost-rgb, 210, 228, 236), var(--frost-a, 0.2)), rgba(var(--frost-rgb, 210, 228, 236), calc(var(--frost-a, 0.2) * 0.6))),
-    linear-gradient(170deg, rgba(20, 70, 130, 0.12), rgba(14, 48, 100, 0.26));
+    linear-gradient(170deg, rgba(16, 58, 116, 0.42), rgba(12, 40, 88, 0.52));
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
 }
@@ -234,6 +257,10 @@ html[data-theme='attention'] { background: #0c1650; }
    tint, so a window inside a card still reaches the sky; nested
    backdrop-filters would stop it. */
 [data-theme='sky'] [class*='backdrop-blur'],
+[data-theme='sky'] .bg-surface-card,
+[data-theme='sky'] .bg-surface,
+[data-theme='sky'] .glass-card,
+[data-theme='sky'] .settings-trigger,
 [data-theme='sky'] .glass-panel,
 [data-theme='sky'] .premium-card {
   -webkit-backdrop-filter: none;
@@ -308,65 +335,54 @@ html[data-theme='attention'] { background: #0c1650; }
   background-color: rgb(6 26 58 / 0.9);
 }
 
-/* Bubble Monitor's own surfaces (Tailwind v3, fixed hex colours): the page
-   lets the sky through, and the cards become the Flux azure glass. */
-[data-theme='sky'] body,
-[data-theme='sky'] .bg-bg {
-  background-color: transparent;
-}
+/* Bubble Monitor's own surfaces in Depends: the page lets the sky
+   through, the cards become the Flux azure glass, and the accent is
+   Nutrition's ice blue (its .text-primary there), which reads on both the
+   glass and the bare frost at midday. */
 [data-theme='sky'] {
   --bg: #1b6cc0;
   --surface: rgba(12, 40, 80, 0.42);
   --surface-card: rgba(12, 40, 80, 0.42);
-  --surface-elevated: rgba(12, 40, 80, 0.55);
-  --text-secondary: rgba(247, 251, 255, 0.72);
-  --text-muted: rgba(247, 251, 255, 0.48);
+  --surface-elevated: rgba(10, 34, 70, 0.92);
+  --text-primary: #f7fbff;
+  --text-muted: rgba(247, 251, 255, 0.72);
+  --gold: #b9ecff;
+  --gold-rgb: 185, 236, 255;
+  --gold-light: #dff6ff;
+  --gold-lighter: #ffffff;
+  --gold-glow: rgba(70, 194, 255, 0.18);
+  --gold-border: rgba(255, 255, 255, 0.34);
+  --title-gradient: linear-gradient(135deg, #ffffff 0%, #dff6ff 45%, #9fdcff 100%);
 }
 [data-theme='sky'] .bg-surface-card,
-[data-theme='sky'] .bg-surface {
+[data-theme='sky'] .bg-surface,
+[data-theme='sky'] .glass-card {
   background-color: var(--surface-card);
   background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 45%);
   border-color: rgba(255, 255, 255, 0.2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 30px -14px rgba(6, 26, 58, 0.55);
 }
-[data-theme='sky'] .bg-surface-elevated {
-  background-color: var(--surface-elevated);
-}
-[data-theme='sky'] .bg-\[\#0E0E0E\],
-[data-theme='sky'] .bg-\[\#0E0E0E\]\/95 {
-  background-color: rgba(8, 30, 62, 0.9);
-}
 [data-theme='sky'] dialog.bg-bg {
   background-color: rgba(10, 36, 74, 0.92);
 }
-[data-theme='sky'] .text-white\/30 {
-  color: rgba(247, 251, 255, 0.55);
+/* Faint text steps, lifted as in Nutrition: on a bright midday sky the
+   low-alpha whites fall under 2:1 against the frost. */
+[data-theme='sky'] :is(.text-white\/20, .text-white\/25, .text-white\/30, .text-white\/35, .text-white\/40, .text-white\/45, .text-white\/50) {
+  color: rgba(247, 251, 255, 0.76);
 }
-[data-theme='sky'] .text-white\/40,
-[data-theme='sky'] .text-white\/35 {
-  color: rgba(247, 251, 255, 0.62);
+[data-theme='sky'] :is(.text-white\/55, .text-white\/60) {
+  color: rgba(247, 251, 255, 0.86);
 }
-/* Gold on a daylight sky: lift it to champagne so it still reads, and keep
-   the gradient title free of the text halo. */
-[data-theme='sky'] {
-  --gold: #ffe39a;
-}
+/* The title on the bare frost: gradient text can't carry the navy halo
+   and washed out at midday, so in Depends it is solid white with one. */
 [data-theme='sky'] .gold-gradient {
-  background: linear-gradient(135deg, #ffe7a8 0%, #fff6d8 50%, #ffd98a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  text-shadow: none;
-  filter: drop-shadow(0 1px 2px rgba(6, 26, 58, 0.45));
+  background: none;
+  -webkit-text-fill-color: #ffffff;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(6, 26, 58, 0.55), 0 0 14px rgba(6, 26, 58, 0.35);
 }
-[data-theme='sky'] .text-gold,
-[data-theme='sky'] .text-gold\/80,
-[data-theme='sky'] .hover\:text-gold:hover {
-  color: #ffe39a;
-}
-[data-theme='sky'] .border-gold\/30,
-[data-theme='sky'] .border-gold\/25,
-[data-theme='sky'] .border-gold\/15 {
-  border-color: rgba(255, 255, 255, 0.34);
+[data-theme='sky'] .settings-trigger {
+  background: rgba(28, 66, 103, 0.25);
 }
 
 /* The documentation dialog in Depends: its backdrop blurs and dims the
@@ -392,4 +408,10 @@ html[data-theme='sky']:has(.fixed.inset-0:is([class*='bg-black'], [class*='backd
 }
 [data-theme='sky'] body {
   background: transparent;
+}
+
+/* Over the photo themes the faintest text steps (hints, axis notes) were
+   under 2:1; keep them quiet but readable. */
+html:not([data-theme='sky']) :is(.text-white\/20, .text-white\/25, .text-white\/30) {
+  color: rgba(255, 255, 255, 0.42);
 }

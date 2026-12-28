@@ -171,7 +171,7 @@ const MARKET_INDICATORS = [
     framework: 'Dalio',
     description:
       'How far the AI basket trades above its own 200-day moving average, a free daily proxy for Dalio\'s first hallmark — "prices high relative to traditional measures" — in the absence of a live free earnings feed.',
-    format: (v) => `${v >= 0 ? '+' : ''}${(v * 100).toFixed(1)}% above 200D MA`,
+    format: (v) => `${(Math.abs(v) * 100).toFixed(1)}% ${v >= 0 ? 'above' : 'below'} 200D MA`,
   },
   {
     id: 'concentration',

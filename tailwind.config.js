@@ -8,20 +8,20 @@ module.exports = {
     extend: {
       colors: {
         gold: {
-          DEFAULT: '#C9A84C',
-          light: '#E8C15A',
-          lighter: '#F0D080',
-          dark: '#8B6914',
-          glow: 'rgba(201,168,76,0.15)',
-          border: 'rgba(201,168,76,0.25)',
-          muted: 'rgba(201,168,76,0.1)',
+          // The theme's accent (Nutrition's --primary), set per theme in globals.css.
+          DEFAULT: 'rgb(var(--gold-rgb) / <alpha-value>)',
+          light: 'var(--gold-light)',
+          lighter: 'var(--gold-lighter)',
+          glow: 'var(--gold-glow)',
+          border: 'var(--gold-border)',
+          muted: 'rgba(var(--gold-rgb), 0.1)',
         },
         surface: {
-          DEFAULT: '#141414',
-          card: '#1A1A1A',
-          elevated: '#222222',
+          DEFAULT: 'var(--surface)',
+          card: 'var(--surface-card)',
+          elevated: 'var(--surface-elevated)',
         },
-        bg: '#0A0A0A',
+        bg: 'var(--bg)',
       },
       fontFamily: {
         sans: ['var(--font-inter)', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
